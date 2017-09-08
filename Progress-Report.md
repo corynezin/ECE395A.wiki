@@ -2,3 +2,8 @@
 
 * Started writing project proposal
 * Read papers including:
+  * [Efficient Processing of Deep Neural Networks: A Tutorial and Survey](https://arxiv.org/abs/1703.09039v2)
+  * [A Holistic Approach for Optimizing DSP Block Utilization of a CNN implementation on FPGA](https://arxiv.org/abs/1703.09779v1) 
+  * [LipNet: End-to-End Sentence-level Lipreading](https://arxiv.org/abs/1611.01599v2)
+* Decided to use MNIST as our baseline
+* Formulated a plan to start exploring implementations of different NN components of FPGA
