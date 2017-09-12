@@ -7,3 +7,4 @@
   * [LipNet: End-to-End Sentence-level Lipreading](https://arxiv.org/abs/1611.01599v2)
 * Decided to use MNIST as our baseline
 * Formulated a plan to start exploring implementations of different NN components of FPGA
+* Made a simple MLP and plan to use it as a gateway to explore implementing different components of NN
