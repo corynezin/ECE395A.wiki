@@ -13,8 +13,7 @@
 ### 09/12/2017 - 09/18/2017
 
 * Finished code to transform weights in neural net to binary file of a specific file structure (Note : need to draw up the file format somewhere)
-* Implemented barebone matrix multiplication in VHDL
-* Read papers including:
+* Implemented naive matrix multiplication in VHDL
 
 
 ***
