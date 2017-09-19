@@ -14,7 +14,7 @@
 
 * Finished code to transform weights in neural net to binary file of a specific file structure (Note : need to draw up the file format somewhere)
 * Implemented naive matrix multiplication in VHDL
-
+* Successfully put a bitstream of basic logic on Zedboard 
 
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
