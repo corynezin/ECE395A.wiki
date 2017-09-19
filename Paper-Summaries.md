@@ -1,3 +1,22 @@
+## An Introduction to Deep Learning for the Physical Layer (Part A)
+### Topic
+Using techniques in deep learning to implement the physical layer of network communication
+### Previous Approach
+* Previous Approach does not use deep learning for the physical layer of a communication system
+### Outline New Approach
+* The communication process is modeled as an autoencoder, where the trasmitter and receiver would learn the pattern of communication
+* An architecture is laid out in the paper
+### Critical Assumptions Made
+
+### Measurement of Performance of Techniques 
+* Look at the Block Error Rate against noise level and see which one is closer to the Shannon Limit
+* Used BPSK and Hamming code as benchmarks 
+### Background techniques used in the paper i am not familiar with
+* (Uncoded) BPSK
+* Turbo code
+### Defined terms
+
+***
 ## LipNet: End-to-End Sentence-level Lipreading
 ### Topic
 Using neural nets to decode text from the movement of a speaker's mouth (lip reading)
