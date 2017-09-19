@@ -17,7 +17,7 @@
 * Successfully put a bitstream of basic logic on Zedboard 
 
 
-### 09/12/2017 - 09/18/2017
+### 09/19/2017 - 09/25/2017
 
 * Read documentation for [Xilinx Multiply Adder IP](https://www.xilinx.com/support/documentation/ip_documentation/xbip_multadd/v3_0/pg192-multadd.pdf).
 ***
