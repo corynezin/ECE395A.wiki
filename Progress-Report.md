@@ -8,3 +8,11 @@
 * Decided to use MNIST as our baseline
 * Formulated a plan to start exploring implementations of different NN components of FPGA
 * Made a simple MLP and plan to use it as a gateway to explore implementing different components of NN
+
+
+### 09/12/2017 - 09/18/2017
+
+* Finished code to transform weights in neural net to binary file of a specific file structure (Note : need to draw up the file format somewhere)
+* Implemented barebone matrix multiplication in VHDL
+* Read papers including:
+
