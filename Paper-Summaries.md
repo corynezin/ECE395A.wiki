@@ -15,6 +15,24 @@ Using techniques in deep learning to implement the physical layer of network com
 * (Uncoded) BPSK
 * Turbo code
 ### Defined terms
+***
+## Learning an End-to-End Physical Layer with Computational Graphs 
+### Topic
+Introducing a new approach to the autoencoder modem
+### Previous Approach
+* Although previous approach has competitive results with Hamming code, a lot of computation was unnecessary, especially in the modulator 
+### Outline New Approach
+* Instead of doing fully connected layers, a lookup table is use in its stead 
+* An architecture is laid out in the paper
+* It turns out that the new approach beats Hamming code with a lower complexity 
+### Critical Assumptions Made
+
+### Measurement of Performance of Techniques 
+* Look at the Block Error Rate against noise level and see which one is closer to the Shannon Limit
+* Used Hamming code as benchmarks 
+### Background techniques used in the paper i am not familiar with
+
+### Defined terms
 
 ***
 ## LipNet: End-to-End Sentence-level Lipreading
