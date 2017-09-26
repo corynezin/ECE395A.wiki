@@ -20,6 +20,9 @@
 ### 09/19/2017 - 09/25/2017
 
 * Read documentation for [Xilinx Multiply Adder IP](https://www.xilinx.com/support/documentation/ip_documentation/xbip_multadd/v3_0/pg192-multadd.pdf), [Xilinx DSP Slice](https://www.xilinx.com/support/documentation/user_guides/ug479_7Series_DSP48E1.pdf)
+* Read and walk through interesting Vivado Tutorial website, including:
+* [Creating a Base System for Zynq in Vivado](http://www.fpgadeveloper.com/2014/07/creating-a-base-system-for-the-zynq-in-vivado.html)
+* [Using the AXI DMA in Vivado](http://www.fpgadeveloper.com/2014/08/using-the-axi-dma-in-vivado.html)
 
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
