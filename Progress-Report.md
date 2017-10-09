@@ -24,6 +24,16 @@
 * [Creating a Base System for Zynq in Vivado](http://www.fpgadeveloper.com/2014/07/creating-a-base-system-for-the-zynq-in-vivado.html)
 * [Using the AXI DMA in Vivado](http://www.fpgadeveloper.com/2014/08/using-the-axi-dma-in-vivado.html)
 
+### 09/26/2017 - 10/02/2017
+
+### 10/03/2017 - 10/06/2017
+
+* Settled on using FPGAs to perform wireless classification
+* Sent budget to Risbud
+* Found SDRs that we could use for FPGA
+* Installed GNU Radio and played around without USRP
+* [A Survey of Automatic Classification Techniques : Classical Approaches and New Trends](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.84.7139&rep=rep1&type=pdf)
+
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
 
