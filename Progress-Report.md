@@ -31,7 +31,7 @@
 * Settled on using FPGAs to perform wireless modulation classification
 * Sent budget to Risbud
 * Found SDRs that we could use for FPGA
-* Implemented BPSK transmitter with GNU radio ([Link to Tutorial])(https://www.engineersgarage.com/contribution/implementation-bpsk-modulation-using-gnu-radio-and-ni-usrp-2920)
+* Implemented BPSK transmitter with GNU radio ([Link to Tutorial](https://www.engineersgarage.com/contribution/implementation-bpsk-modulation-using-gnu-radio-and-ni-usrp-2920))
 * [A Survey of Automatic Classification Techniques : Classical Approaches and New Trends](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.84.7139&rep=rep1&type=pdf)
 
 ***
