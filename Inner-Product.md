@@ -5,3 +5,5 @@ Here, we have implemented a pipelined inner product component using Xilinx's "Mu
 The implementation works by successively multiplying and accumulating elements from two vectors.  When one pair of vectors is finished, the carry is set to zero.  Note that Xilinx's Multiply Adder IP has an internal latency of 3 clock cycles and therefore all results are delayed.
 
 ![](https://github.com/corynezin/ECE395A/blob/master/images/inner_product.png)
+
+In the image, 'u' and 'v' are the inputs, 'c' is the carry, 'ac' is the output, and 'carry_clear' is the signal which cleans the carry and identifies when the output is valid.
