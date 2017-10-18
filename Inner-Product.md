@@ -6,4 +6,4 @@ The implementation works by successively multiplying and accumulating elements f
 
 ![](https://github.com/corynezin/ECE395A/blob/master/images/inner_product.png)
 
-In the image, 'u' and 'v' are the inputs, 'c' is the carry, 'ac' is the output, and 'carry_clear' is the signal which cleans the carry and identifies when the output is valid.
+In the image, 'u' and 'v' are the inputs, 'c' is the carry, 'ac' is the output, and 'carry_clear' is the signal which clears the carry and identifies when the output is valid.
