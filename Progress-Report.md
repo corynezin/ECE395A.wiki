@@ -26,13 +26,17 @@
 
 ### 09/26/2017 - 10/02/2017
 
-### 10/03/2017 - 10/06/2017
+### 10/03/2017 - 10/09/2017
 
 * Settled on using FPGAs to perform wireless modulation classification
 * Sent budget to Risbud
 * Found SDRs that we could use for FPGA
 * Implemented BPSK transmitter with GNU radio ([Link to Tutorial](https://www.engineersgarage.com/contribution/implementation-bpsk-modulation-using-gnu-radio-and-ni-usrp-2920))
 * [A Survey of Automatic Classification Techniques : Classical Approaches and New Trends](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.84.7139&rep=rep1&type=pdf)
+
+### 10/10/2017 - 10/16/2017
+
+### 10/17/2017 - 10/23/2017
 
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
