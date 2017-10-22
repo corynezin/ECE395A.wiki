@@ -35,8 +35,11 @@
 * [A Survey of Automatic Classification Techniques : Classical Approaches and New Trends](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.84.7139&rep=rep1&type=pdf)
 
 ### 10/10/2017 - 10/16/2017
+* Implemented Inner Product
 
 ### 10/17/2017 - 10/23/2017
+* Finished implementing SDR transmitter ((writeup)[https://github.com/corynezin/ECE395A/wiki/GNU-Radio-Constellation])
+* Implemented Inner Product with FIFO
 
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
