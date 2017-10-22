@@ -39,6 +39,7 @@
 
 ### 10/17/2017 - 10/23/2017
 * Finished implementing SDR transmitter ([writeup](https://github.com/corynezin/ECE395A/wiki/GNU-Radio-Constellation))
+* Interfaced with ROM and built in FIFO
 * Implemented Inner Product with FIFO
 
 ***
