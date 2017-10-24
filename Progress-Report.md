@@ -42,6 +42,9 @@
 * Interfaced with ROM and built in FIFO
 * Implemented Inner Product with FIFO
 
+### 10/24/2017 - 10/30/2017
+* [Implementation of 2D Convolution on FPGA, GPU and CPU](http://cas.ee.ic.ac.uk/people/btc00/index_files/Convolution_filter.pdf)
+
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
 
