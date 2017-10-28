@@ -46,6 +46,7 @@
 * [Implementation of 2D Convolution on FPGA, GPU and CPU](http://cas.ee.ic.ac.uk/people/btc00/index_files/Convolution_filter.pdf)
 * [An Introduction to Deep Learning on the Physical Layer](https://arxiv.org/pdf/1702.00832.pdf)
 * Implemented ArgMax
+* Implemented ReLu
 * Implemented Neural net detailed in [paper](https://arxiv.org/pdf/1702.00832.pdf)
 
 ***
