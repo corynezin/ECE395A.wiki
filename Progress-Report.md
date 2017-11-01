@@ -47,7 +47,7 @@
 * [An Introduction to Deep Learning on the Physical Layer](https://arxiv.org/pdf/1702.00832.pdf)
 * Implemented ArgMax
 * Implemented ReLu
-* Implemented Neural net detailed in [paper](https://arxiv.org/pdf/1702.00832.pdf)
+* Implemented Neural net detailed in [paper](https://arxiv.org/pdf/1702.00832.pdf) and reached 50% accuracy
 
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
