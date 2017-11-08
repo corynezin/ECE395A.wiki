@@ -49,6 +49,10 @@
 * Implemented ReLu
 * Implemented Neural net detailed in [paper](https://arxiv.org/pdf/1702.00832.pdf) and reached 50% accuracy
 
+### 10/31/2017 - 11/7/2017
+* https://github.com/dgschwend/zynqnet
+* Implemented Max Pooling
+
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
 
