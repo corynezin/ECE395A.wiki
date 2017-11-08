@@ -53,6 +53,9 @@
 * https://github.com/dgschwend/zynqnet
 * Implemented Max Pooling
 
+### 11/8/2017 - 11/14/2017
+* https://arxiv.org/pdf/1603.05279.pdf
+
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
 
