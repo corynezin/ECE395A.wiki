@@ -55,7 +55,8 @@
 
 ### 11/8/2017 - 11/14/2017
 * https://arxiv.org/pdf/1603.05279.pdf
-
+* Implemented TDM filters
+* Designed first iteration of entire pipeline
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
 
