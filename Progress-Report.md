@@ -58,6 +58,12 @@
 * Implemented TDM filters
 * Designed first iteration of entire pipeline
 * Created poster presenting work
+
+### 11/15/2017 - 11/21/2017
+* Designed, implemented and verified the first convolution + relu + maxpool layers
+* Verification by inputting exact values of taps into the filter and matching the output values with python 
+* Cleaned github
+
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
 
