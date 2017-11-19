@@ -42,3 +42,13 @@ We only change weights when we have gone through all 128 data points in the FIFO
 ## Reset mechanism
 
 At reset, the FIFO is reset and all counters are set to zero again. During initialization, the FIFO will need to be filled up again before the data points can be passed into the FIR filter. 
+
+## Resource Usage
+|Resource|Used|Available|Utilization (%)|
+|--------|----|---------|---------------|
+|LUT|999|53200|1.88|
+|LUTRAM|30|17400|0.17|
+|FF|809|106400|0.76|
+|BRAM|1|140|0.71|
+|DSP|16|220|7.27|
+
