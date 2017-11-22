@@ -64,6 +64,9 @@
 * Verification by inputting exact values of taps into the filter and matching the output values with python 
 * Cleaned github
 
+### 11/22/2017 - 11/28/2017
+* Get the ARM Core to interface with the peripherals of the FPGA [Tutorial Link](https://embeddedcentric.com/memory-mapped-io/)
+
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
 
