@@ -66,6 +66,7 @@
 
 ### 11/22/2017 - 11/28/2017
 * Get the ARM Core to interface with the peripherals of the FPGA [Tutorial Link](https://embeddedcentric.com/memory-mapped-io/)
+* Successfully generated a TCL script for the first stage of the neural net for easy imports
 
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
