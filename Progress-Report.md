@@ -71,8 +71,8 @@
 * Implemented the connection between stage 1 and stage 2 convolution
 
 ### 11/29/2017 - 12/5/2017
-* Successfully interfaced between the ARM Core and the SDR Evaluation Kit
-
+* Successfully interfaced between the ARM Core and the SDR Evaluation Kit, and the ARM Core and UART.
+* Capture data with SDR and output the hex values to UART
 
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
