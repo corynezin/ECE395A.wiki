@@ -66,7 +66,13 @@
 
 ### 11/22/2017 - 11/28/2017
 * Get the ARM Core to interface with the peripherals of the FPGA [Tutorial Link](https://embeddedcentric.com/memory-mapped-io/)
-* Successfully generated a TCL script for the first stage of the neural net for easy imports
+* Redesigned stage 2 convolutional layer
+* Designed stage 2 convolutional layer state machine
+* Implemented the connection between stage 1 and stage 2 convolution
+
+### 11/29/2017 - 12/5/2017
+* Successfully interfaced between the ARM Core and the SDR Evaluation Kit
+
 
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
