@@ -74,6 +74,8 @@
 * Successfully interfaced between the ARM Core and the SDR Evaluation Kit, and the ARM Core and UART.
 * Capture data with SDR and output the hex values to UART
 * Integrating stage 2 convolution state machine with actual components, testing and debugging the integration
+* Signal needs to be preprocessed so we can feed such information into the neural net. Relevant sources are found here:
+[ADC Converter datasheet](http://www.analog.com/en/products/analog-to-digital-converters/ad7291.html#product-overview)
 
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
