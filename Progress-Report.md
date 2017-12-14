@@ -77,6 +77,12 @@
 * Signal needs to be preprocessed so we can feed such information into the neural net. Relevant sources are found here:
 [ADC Converter datasheet](http://www.analog.com/en/products/analog-to-digital-converters/ad7291.html#product-overview)
 
+### 12/6/2017 - 12/12/2017
+* Implemented and verified neural network in C on the FPGA
+* Implemented and verified stage 2 convolution
+* Synthesized and implemented stage1 and stage2 together, achieving up to 50% of our hardware implementation progress
+* Capturing samples and using software to classify signals, but still in the process of debugging. During debugging, we found that we need to normalize the data. 
+
 ***
 NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
 
