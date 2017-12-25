@@ -23,10 +23,20 @@
 
 ### 09/12/2017 - 09/18/2017
 
-* Finished code to transform weights in neural net to binary file of a specific file structure (Note : need to draw up the file format somewhere)
-* Implemented naive matrix multiplication in VHDL
+* Read Learning an End-to-End Physical Layer with Computational Graphs (Paper by Caleb)
+  * Introduces a new approach to the autoencoder modem
+  * Although previous approach has competitive results with Hamming code, a lot of computation was unnecessary, especially in the modulator
+  * A look up table is used instead of fully connected layer
+  * An architecture is laid out in the paper, which beats the Hamming code with a lower complexity
+  * Looks at the Block Error Rate against noise level and evaluate whether the neural net or the Hamming code is closer to the Shannon Limit
 * Successfully put a bitstream of basic logic on Zedboard 
-
+  * We controlled the LEDs on the Zedboard with dip switches on the Zedboard
+  * Simple logic equations are implemented in VHDL to use 8 dip switches to control 8 LEDs
+  * The timing and I/O constraints are set to specify the clock we use and map then VHDL I/O pins to actual I/O pins on the Zedboard. 
+  * The logic is then synthesized, implemented and generated as a bitstream
+    * Synthesis: Turning register transfer level (RTL) code, such as VHDL or Verilog, to logic gates
+    * Implementation: Combines synthesized logic gates with timing constraints and map the output to available resources.
+    * Bitstream generation: Final output that is put on the FPGA fabric 
 
 ### 09/19/2017 - 09/25/2017
 
