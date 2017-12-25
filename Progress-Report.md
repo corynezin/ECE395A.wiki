@@ -36,16 +36,25 @@
   * The logic is then synthesized, implemented and generated as a bitstream
     * Synthesis: Turning register transfer level (RTL) code, such as VHDL or Verilog, to logic gates
     * Implementation: Combines synthesized logic gates with timing constraints and map the output to available resources.
-    * Bitstream generation: Final output that is put on the FPGA fabric 
+    * Bitstream generation: Final output that is put on the FPGA fabric
+* Implemented Naive Matrix Multiplication 
 
 ### 09/19/2017 - 09/25/2017
 
 * Read documentation for [Xilinx Multiply Adder IP](https://www.xilinx.com/support/documentation/ip_documentation/xbip_multadd/v3_0/pg192-multadd.pdf), [Xilinx DSP Slice](https://www.xilinx.com/support/documentation/user_guides/ug479_7Series_DSP48E1.pdf)
 * Read and walk through interesting Vivado Tutorial website, including:
-* [Creating a Base System for Zynq in Vivado](http://www.fpgadeveloper.com/2014/07/creating-a-base-system-for-the-zynq-in-vivado.html)
-* [Using the AXI DMA in Vivado](http://www.fpgadeveloper.com/2014/08/using-the-axi-dma-in-vivado.html)
+* [Creating a Base System for Zynq in Vivado](http://www.fpgadeveloper.com/2014/07/creating-a-base-system-for-the-zynq-in-vivado.html), [Using the AXI DMA in Vivado](http://www.fpgadeveloper.com/2014/08/using-the-axi-dma-in-vivado.html)
+   * In order to interface with the ARM Core (aka Processing System, or PS) on the Zynq, we first need to connect the Zynq block to the FPGA fabric with the Block Design tool in Vivado
+   * FPGA fabric and the PS communicates through the AXI DMA tool, which helps to map memory to and from the FPGA fabric 
+   * Direct Memory Access (DMA): Inputs and outputs to the hardware are accessed directly to and from memory without going through the CPU. A common embedded system design.
+   * DDR and Fixed IO are considered as external connections
+   * Afterwards, we can export the hardware and launch the SDK, where IO to the FPGA fabric are memory mapped. 
 
 ### 09/26/2017 - 10/02/2017
+* Read [An Introduction to Deep Learning for the Physical Layer](https://arxiv.org/abs/1702.00832)
+  * An overview of different research into using deep learning for network communicatinos
+  * Autoencoder : The communication process is modeled as an autoencoder, where the transmitter and receiver learn the pattern of communication
+  * Identifying wireless modulations : using simulated raw IQ data to train a neural network that can identify modulations
 
 ### 10/03/2017 - 10/09/2017
 
