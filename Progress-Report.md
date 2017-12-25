@@ -51,18 +51,29 @@
    * Afterwards, we can export the hardware and launch the SDK, where IO to the FPGA fabric are memory mapped. 
 
 ### 09/26/2017 - 10/02/2017
-* Read [An Introduction to Deep Learning for the Physical Layer](https://arxiv.org/abs/1702.00832)
-  * An overview of different research into using deep learning for network communicatinos
-  * Autoencoder : The communication process is modeled as an autoencoder, where the transmitter and receiver learn the pattern of communication
-  * Identifying wireless modulations : using simulated raw IQ data to train a neural network that can identify modulations
+* Read papers such as
+  * [An Introduction to Deep Learning for the Physical Layer](https://arxiv.org/abs/1702.00832)
+    * An overview of different research into using deep learning for network communicatinos
+    * Autoencoder : The communication process is modeled as an autoencoder, where the transmitter and receiver learn the pattern of communication
+    * Identifying wireless modulations : using simulated raw IQ data to train a neural network that can identify modulations
+  * [A Survey of Automatic Classification Techniques : Classical Approaches and New Trends](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.84.7139&rep=rep1&type=pdf)
+    * Automatic Modulation classification is mentioned in the previous paper, it is interesting to see what other methods have been used to classify modulations automatically
+      * Likelihood based : Use a likelihood threshold to determine what class the raw IQ samples come from
+      * Feature based : Generate statistical features from raw IQ samples, such as expected values, standard deviations etc., and use machine learning algorithms such as SVM to classify the raw IQ samples 
 
 ### 10/03/2017 - 10/09/2017
-
 * Settled on using FPGAs to perform wireless modulation classification
-* Sent budget to Risbud
-* Found SDRs that we could use for FPGA
-* Implemented BPSK transmitter with GNU radio ([Link to Tutorial](https://www.engineersgarage.com/contribution/implementation-bpsk-modulation-using-gnu-radio-and-ni-usrp-2920))
-* [A Survey of Automatic Classification Techniques : Classical Approaches and New Trends](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.84.7139&rep=rep1&type=pdf)
+  * We found a neural network algorithm([Paper](https://arxiv.org/abs/1702.00832)) and a dataset ([Link](https://www.deepsig.io/)) that would allow us to train and test a neural net for modulation classification
+  * The neural net is relatively simple and small when compared to modern neural nets used for image/video recognition, but still large enough that it poses an interesting challenge to fit it all on an FPGA
+  * FPGAs are often used for wireless applications, hence this is appropriate for the current project. 
+* Found SDRs that we could use for FPGA ([Link](http://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-ad-fmcomms4-ebz.html))
+  * [Link to User Guide](https://wiki.analog.com/resources/eval/user-guides/ad-fmcomms4-ebz)
+* Implemented BPSK transmitter with GNU radio
+   * GNU Radio is used to program USRP N200 software defined radios, which is what Cooper has in the labs
+   * A random source block is used to generate 0s and 1s from a normal distribution. The output of this block is of type unsigned char
+   * The unsigned char is converted to a float by a converter for further processing
+   * We multiply the output by 2 and deduct 1 to generate random -1s and 1s, which is characteristic of the BPSK modulation scheme
+   * We used a Frequency and Timing sink to verify the output and used a USRP sink to transmit the modulated signals at ISM band.
 
 ### 10/10/2017 - 10/16/2017
 * Implemented Inner Product
@@ -73,12 +84,24 @@
 * Implemented Inner Product with FIFO
 
 ### 10/24/2017 - 10/30/2017
-* [Implementation of 2D Convolution on FPGA, GPU and CPU](http://cas.ee.ic.ac.uk/people/btc00/index_files/Convolution_filter.pdf)
-* [An Introduction to Deep Learning on the Physical Layer](https://arxiv.org/pdf/1702.00832.pdf)
-* Implemented ArgMax
-* Implemented ReLu
-* Implemented Neural net detailed in [paper](https://arxiv.org/pdf/1702.00832.pdf) and reached 50% accuracy
-
+* Implemented ArgMax ([Source Code](https://github.com/corynezin/ECE395A/blob/master/vhdl/argmax/argmax.srcs/sources_1/new/argmax.vhd))
+  * The ArgMax unit has 10 inputs and outputs the index which is the largest amongst the N inputs
+  * Goes through all 10 inputs and tracks the largest number it finds to output as an output value
+* Implemented ReLU ([Source Code](https://github.com/corynezin/ECE395A/blob/master/vhdl/relu/relu.srcs/sources_1/new/relu.vhd))
+  * The ReLU unit is generic so that it can take in a bit vector of arbitrary size
+  * It assumes that the number is in 2's complement
+  * The ReLU unit takes the most significant bit of the input value as the address bit for the output
+    * If the MSB is zero, the number is positive and outputs itself.
+    * If the MSB is one, the number is negative and outputs zero
+* Implemented Neural net detailed in [paper](https://arxiv.org/pdf/1702.00832.pdf) and reached 80% accuracy ([Source Code](https://github.com/corynezin/ECE395A/blob/master/tensorflow/amc_nn.py))
+  * We used Tensorflow to build the neural net laid out in this [paper](https://arxiv.org/pdf/1703.09039v2.pdf)
+  * There are a lot of details missing, such as the optimizer used, parameters of functions etc. 
+  * We used one of the [earlier works](https://github.com/radioML/examples/blob/master/modulation_recognition/RML2016.10a_VTCNN2_example.ipynb) of the same author and implemented the following changes:
+    * The objective function used to optimize the model is the Adam Optimizer with a learning rate of 0.01.
+    * Each training sample is used 100 times during training.
+    * Fully connected layers in the Caffe implementation do not use any bias terms. TensorFlow by default sets the bias term to be non-zero, which was fatal to training since the network does not converge if a bias term is present. Therefore we disabled the bias term.
+    * The convolution is unpadded, i.e. the first convolution takes the first n samples from the input, instead of taking the first input and padding with zeros.
+  
 ### 10/31/2017 - 11/7/2017
 * https://github.com/dgschwend/zynqnet
 * Implemented Max Pooling
