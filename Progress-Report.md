@@ -103,7 +103,9 @@
     * The convolution is unpadded, i.e. the first convolution takes the first n samples from the input, instead of taking the first input and padding with zeros.
   
 ### 10/31/2017 - 11/7/2017
-* https://github.com/dgschwend/zynqnet
+* Read [ZynqNet](https://github.com/dgschwend/zynqnet)
+  * A Master's thesis where the author placed a neural net on the FPGA
+  * Different from our implementation, they used the FPGA as an accelerator, meaning that the FPGA does not have a fully dedicated architecture of a specific architecture
 * Implemented Max Pooling
 
 ### 11/8/2017 - 11/14/2017
