@@ -1,13 +1,24 @@
 ### 09/05/2017 - 09/11/2017
 
-* Started writing project proposal
+* Started writing project proposal: We know that we want to do a project that involves neural networks and FPGAs, but we are not sure what specific applications we are going to do.
 * Read papers including:
   * [Efficient Processing of Deep Neural Networks: A Tutorial and Survey](https://arxiv.org/abs/1703.09039v2)
-  * [A Holistic Approach for Optimizing DSP Block Utilization of a CNN implementation on FPGA](https://arxiv.org/abs/1703.09779v1) 
+     * In Part 6, it talked about co design between hardware and deep neural networks. They compared the effects of different types of quantization, and the energy consumption between different fixed point operations. 
+     * Halving the precision of a neural net (from 9 bits to 4 bits) affected the accuracy of the neural network for less than 1 %
+     * 8 bit fixed point addition consumes 3.3x less energy than 32 bit fixed point and 30x less energy than a 32 bit floating point 
+     * 8 bit fixed point multiplication consumes 15.5x less energy than 32 bit fixed point and 18x less energy than 32 bit floating point. 
   * [LipNet: End-to-End Sentence-level Lipreading](https://arxiv.org/abs/1611.01599v2)
+    * One possible application for our neural network, where we use neural nets to decode text by lip reading
+    * Most existing work on lip reading does not employ deep learning
+    * For the few papers that addresses lip reading with deep learning, they only perform word or phoneme classification
+    * A specific architecture in lip reading is proposed in the paper, and word error rate and character error rate are used to measure the performance of the neural net. 
+
 * Decided to use MNIST as our baseline
-* Formulated a plan to start exploring implementations of different NN components of FPGA
+  * MNIST is a commonly used baseline dataset for neural networks and other image recognition tasks. 
+  * 60k images of handwritten digits obtained from the US Postal Office. 
+* Formulated a plan to start exploring implementations of different NN components of FPGA, including (1) Max Pooling, (2) Fully Connected Layers, (3) ReLU, (4) Convolution and (5) ArgMax.   
 * Made a simple MLP and plan to use it as a gateway to explore implementing different components of NN
+  * The MLP consist of a 1x768 input layer, a 100 unit fully-connected layer, and a 1x10 output layer
 
 
 ### 09/12/2017 - 09/18/2017
