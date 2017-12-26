@@ -38,6 +38,9 @@
     * Implementation: Combines synthesized logic gates with timing constraints and map the output to available resources.
     * Bitstream generation: Final output that is put on the FPGA fabric
 * Implemented Naive Matrix Multiplication 
+    * Single clock cycle, no adder tree
+    * Hardware linear in number of coefficients
+    * Verified on a small matrix (3 x 5)
 
 ### 09/19/2017 - 09/25/2017
 
@@ -82,6 +85,9 @@
 * Finished implementing SDR transmitter ([writeup](https://github.com/corynezin/ECE395A/wiki/GNU-Radio-Constellation))
 * Interfaced with ROM and built in FIFO
 * Implemented Inner Product with FIFO
+  * Scalable implementation - constant hardware with respect to number of coefficients
+  * Time inefficient, one clock cycle per coefficient
+  * Verified results on a small test case
 
 ### 10/24/2017 - 10/30/2017
 * Implemented ArgMax ([Source Code](https://github.com/corynezin/ECE395A/blob/master/vhdl/argmax/argmax.srcs/sources_1/new/argmax.vhd))
