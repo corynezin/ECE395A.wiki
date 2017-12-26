@@ -171,11 +171,12 @@
     * Baud rate : 115200
     * Flow control : Hardware
 * Capture data with SDR and output the hex values to UART
-* Integrating stage 2 convolution state machine with actual components, testing and debugging the integration
+* Integrating stage 2 convolution state machine with actual components, testing and debugging the integration ([Source Code](https://github.com/corynezin/ECE395A/blob/7bf4140295b2e8e8942613eb47823839059e72db/vhdl/source/conv2_controller.vhd))
   * One difficulty is to figure out when to enable read and write on FIFO. In Vivado's implementation, FIFOs have 0 write latency but 1 read latency, hence it is more difficult to figure out when to read and when to stop reading. We figured it out through numerous trial and errors.
   * Another challenge we faced is the complexity of the state machine. Since each component has its own different latencies (MAC has a latency of 3, FIFO has read latency of 1, Max pool has latency of 2), the design of the controller became extremely complicated. We need to use a lot of counters to control a lot of read/write enable pins
-    * The 
-    * Internal counters are used to monitor the change of states
+    * The pins that the controller control are : read and write enable pins of input fifo, weight fifo, output fifo, MAC enable, ram address (used to choose weights), muxes of input fifo, weight fifo and output fifo (choose between its output and external input)
+    * The controller takes the following pins as inputs: input, weight and output fifo's empty/almost full flags, clock, reset flag
+    * Internal counters are used to monitor the change of states, including weight change counter (counts when to stop changing weights), weight counter (counts which set of weights we are choosing), data counter (counts when to start changing weights and when to write to output), 
 * Signal needs to be preprocessed so we can feed such information into the neural net. Relevant sources are found here:
 [ADC Converter datasheet](http://www.analog.com/en/products/analog-to-digital-converters/ad7291.html#product-overview)
 
