@@ -106,16 +106,24 @@
 * Read [ZynqNet](https://github.com/dgschwend/zynqnet)
   * A Master's thesis where the author placed a neural net on the FPGA
   * Different from our implementation, they used the FPGA as an accelerator, meaning that the FPGA does not have a fully dedicated architecture of a specific architecture
-* Implemented Max Pooling
+* Implemented Max Pooling [Source Code](https://github.com/corynezin/ECE395A/blob/master/vhdl/maxpool/maxpool.srcs/sources_1/new/maxpool.vhd)
+  * This unit takes an input and compares the current stored value with the input value and outputs the value that is larger. It then replaces the stored value with the input value
+  * This operation will increase latency by one time cycle since the comparison is going to be redundant. For instance, we want to compare between first and second sample, third and fourth sample, but this operation is going to compare between first and second sample, second and third sample, third and fourth sample, so on and so forth
 
 ### 11/8/2017 - 11/14/2017
-* https://arxiv.org/pdf/1603.05279.pdf
-* Implemented TDM filters
+* Implemented Time Division Multiplexing (TDM) FIR filters
+  * The FIR filter tool allows users to change the coefficients of the FIR filter. This allows the same filter to be used multiple times for multiple sets of coefficients. The coefficients are addressed by inputs. 
+  * coe files are used to implement the FIR filters. It is a text file that has a specific file structure on how to place the weights. We used a python script to collect all the weights from the neural network model in Tensorflow and write to a coe file. 
+  * The final 8-tap, 8-bit FIR filters have 11 cycles latency 
 * Designed first iteration of entire pipeline
+  * There are 10 layers in the entire pipeline, but there are a lot of repetitions of design patterns. We summarized the common design patterns into two main patterns : conv-relu-maxpool and fully-connected-relu
+  * FIFOs are used to connect intermediate outputs in between stages. There are FIFO generators on vivado that allows us to make such FIFOs
+  * In order to perform convolution, we need to "recycle" a large amount values in the FIFO. Hence, we realize that circular FIFOs are very useful. They are FIFOs that takes input from either (1) the output of the FIFO or (2) from external input. This will perform the sliding operation during convolution. 
 * Created poster presenting work
 
 ### 11/15/2017 - 11/21/2017
 * Designed, implemented and verified the first convolution + relu + maxpool layers
+
 * Verification by inputting exact values of taps into the filter and matching the output values with python 
 * Cleaned github
 
@@ -129,6 +137,8 @@
 * Successfully interfaced between the ARM Core and the SDR Evaluation Kit, and the ARM Core and UART.
 * Capture data with SDR and output the hex values to UART
 * Integrating stage 2 convolution state machine with actual components, testing and debugging the integration
+  * One difficulty is to figure out when to enable read and write on FIFO. In Vivado's implementation, FIFOs have 0 write latency but 1 read latency, hence it is more difficult to figure out when to read and when to stop reading. We figured it out through numerous trial and errors.
+  * Another challenge we faced is that  
 * Signal needs to be preprocessed so we can feed such information into the neural net. Relevant sources are found here:
 [ADC Converter datasheet](http://www.analog.com/en/products/analog-to-digital-converters/ad7291.html#product-overview)
 
