@@ -122,9 +122,8 @@
 * Created poster presenting work
 
 ### 11/15/2017 - 11/21/2017
-* Designed, implemented and verified the first convolution + relu + maxpool layers
-
-* Verification by inputting exact values of taps into the filter and matching the output values with python 
+* Designed, implemented and verified the first convolution + relu + maxpool layers [Writeup](https://github.com/corynezin/ECE395A/wiki/First-Convolution-Layer)
+  * Verification by inputting exact values of taps into the filter and matching the output values with python 
 * Cleaned github
 
 ### 11/22/2017 - 11/28/2017
