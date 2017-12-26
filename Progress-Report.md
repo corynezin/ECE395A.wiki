@@ -128,16 +128,54 @@
 
 ### 11/22/2017 - 11/28/2017
 * Get the ARM Core to interface with the peripherals of the FPGA [Tutorial Link](https://embeddedcentric.com/memory-mapped-io/)
+    * The ARM Core interfaced with LEDs and push buttons on the zedboard, allowing us to count from 0 - 255 at different speeds
 * Redesigned stage 2 convolutional layer
+    * We misunderstood a convolutional stage. At first, we thought that the second convolution only has a unique set of weights that every row of the previous stage multiplies to, however, it turns out that every row has its own set of weights, and we do not have enough FIR filters on the zedboard. 
+    * We used MACs instead of zedboard, with the weights stored on ROM. 
 * Designed stage 2 convolutional layer state machine
+  * Since stage2 is very complicated, a centralized state machine can reduce the number logic gates per MAC and speed up development process by focusing solely on one file
+  * The state machine has 6 states
+    * state 0 : IDLE State
+    * state 1 : INIT State, initialize State (x_fifo and h_fifo are being filled)
+    * state 2 : DROP READ State. In this state, when a value is read from x_fifo, drop it and write a new value from big FIFO
+    * state 3 : NORMAL READ State. In this state, when a value is read from the x_fifo write the same value back to the small FIFO
+    * state 4 : OUTPUT WRITE State. In this State, the output of the MAC is written to o_fifo. The o_mux will depend on whether w_counter is 1 or not
+    * state 5 : CHANGE WEIGHT State. In this state, when a value is read from the x_fifo the weight would not be written back to the h_fifo, instead it would come from RAM
+    * state 6 : END state
 * Implemented the connection between stage 1 and stage 2 convolution
+  * This connection has 7680 elements. It is written during stafe 1 and read during stage 2
+  * One difficulty in implementing this is that the time it takes to simulate is extremely long. Each simulation takes up to 10 minutes to simulate. To reduce the simulation time, we made sure that the connection works between stage 1 and the beginning of stage 2, and moved the development to another testbench where we can simulate a smaller connection. 
 
 ### 11/29/2017 - 12/5/2017
 * Successfully interfaced between the ARM Core and the SDR Evaluation Kit, and the ARM Core and UART.
+  * There are two libraries provided by analog devices to interface with the SDR evaluation kit
+    * [Hardware](https://github.com/analogdevicesinc/hdl)
+      * Make sure that the version of your Vivado is 2016.2 . If it is not, the scripts will not run
+      * Clone the repository in https://github.com/analogdevicesinc/hdl . This will be the source files for programming the FPGA fabric.
+      * Go into each library folder and run the tcl script. Note that the scripts will only run if Vivado is in that directory. Use cd to maneuver hardware support for the SDR
+      * Extract two folders -- library and projects -- into your current folder for Vivado
+      * Go into projects, copy the fmcomms2 folder to library through the folders. To run a script use tcl <script_name>
+      * Every time you run the tcl script successfully, a new Vivado window should open up. You can look around, look at the resource utilization, but you don’t need to change anything in the newly opened window. 
+      * Go into fmcomms2, run system_hw.tcl a new Vivado window should open up with TCL script running. After the tcl script finish running, a bitstream should be written and hardware should be exported 
+    * [Software](https://github.com/analogdevicesinc/no-OS)
+      * Click File > Launch SDK. Just click OK after each step and the SDK logo should appear and launch. 
+      * Clone the repository in https://github.com/analogdevicesinc/no-OS . This will be the source files for programming the ARM core. 
+      * Copy all the .c and .h files in ad9361/sw and ad9361/sw/platform_xilinx . Put it under the src folder
+      * Connect two microUSB to USB onto the FPGA. One to PROG, the other to UART. The PROG pin should connect to the computer with Xilinx SDK opened, while the UART pin should connect to a computer with Tera Term on it 
+      * Click Tools > Program FPGA to program the FPGA. The Blue Light should light up, indicating programming complete. 
+      * NOTE: For this step, it is easier to do in Windows than in Linux
+      * Right click on sdr_test project, click Run As > Launch on GDB (Hardware). 
+      * API Documentation : https://wiki.analog.com/resources/eval/user-guides/ad-fmcomms2-ebz/software/no-os-functions 
+  * The UART output is just a redirection of standard output from the image. I used Putty to receive output from the UART of zedboard. The settings include:
+    * Connection : Serial
+    * Baud rate : 115200
+    * Flow control : Hardware
 * Capture data with SDR and output the hex values to UART
 * Integrating stage 2 convolution state machine with actual components, testing and debugging the integration
   * One difficulty is to figure out when to enable read and write on FIFO. In Vivado's implementation, FIFOs have 0 write latency but 1 read latency, hence it is more difficult to figure out when to read and when to stop reading. We figured it out through numerous trial and errors.
-  * Another challenge we faced is that  
+  * Another challenge we faced is the complexity of the state machine. Since each component has its own different latencies (MAC has a latency of 3, FIFO has read latency of 1, Max pool has latency of 2), the design of the controller became extremely complicated. We need to use a lot of counters to control a lot of read/write enable pins
+    * The 
+    * Internal counters are used to monitor the change of states
 * Signal needs to be preprocessed so we can feed such information into the neural net. Relevant sources are found here:
 [ADC Converter datasheet](http://www.analog.com/en/products/analog-to-digital-converters/ad7291.html#product-overview)
 
