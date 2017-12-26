@@ -76,7 +76,7 @@
    * We used a Frequency and Timing sink to verify the output and used a USRP sink to transmit the modulated signals at ISM band.
 
 ### 10/10/2017 - 10/16/2017
-* Implemented Inner Product
+* Implemented Inner Product ([Writeup](https://github.com/corynezin/ECE395A/wiki/Inner-Product))
 
 ### 10/17/2017 - 10/23/2017
 * Finished implementing SDR transmitter ([writeup](https://github.com/corynezin/ECE395A/wiki/GNU-Radio-Constellation))
@@ -122,7 +122,7 @@
 * Created poster presenting work
 
 ### 11/15/2017 - 11/21/2017
-* Designed, implemented and verified the first convolution + relu + maxpool layers [Writeup](https://github.com/corynezin/ECE395A/wiki/First-Convolution-Layer)
+* Designed, implemented and verified the first convolution + relu + maxpool layers ([Writeup](https://github.com/corynezin/ECE395A/wiki/First-Convolution-Layer))
   * Verification by inputting exact values of taps into the filter and matching the output values with python 
 * Cleaned github
 
