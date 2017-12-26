@@ -182,14 +182,10 @@
 
 ### 12/6/2017 - 12/12/2017
 * Implemented and verified neural network in C on the FPGA
+   * Achieve 80% accuracy from simulated data and modulated data not wirelessly transmitted. 
 * Implemented and verified stage 2 convolution
 * Synthesized and implemented stage1 and stage2 together, achieving up to 50% of our hardware implementation progress
-* Capturing samples and using software to classify signals, but still in the process of debugging. During debugging, we found that we need to normalize the data. 
-
-***
-NN : Neural Network [Wikipedia](https://en.wikipedia.org/wiki/Artificial_neural_network)
-
-MLP : Multi Layer Perceptron. A simple class of neural networks. [Wikipedia](https://en.wikipedia.org/wiki/Multilayer_perceptron) 
-
-MNIST : Hand written Digit Dataset. Commonly used as benchmark for neural networks [Link](http://yann.lecun.com/exdb/mnist/)
-
+    * According to resource utilization functionality, it shows that we are running out of memory. Therefore, we either need to upgrade to a better FPGA with more LUTs and RAMs or focus on slimming down the use of RAMs. 
+* Capturing samples and using software to classify signals, but still in the process of debugging. 
+    * During debugging, we found that we need to normalize the data by unit energy
+    * Moreover, we found out that we need to synchronize the clocks between the transmitter and the receiver. Since the clocks are not in sync, the frequency offset has led to the modulated signals behaving like sine waves (the pole-zero plot shows a circle, which is characteristic of that of a sine wave). We need an external clock to sync up the transmitter and the receiver. 
