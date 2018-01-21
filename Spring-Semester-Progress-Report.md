@@ -1,4 +1,4 @@
-## 01/21/2018
+### 01/21/2018
 
 **Synchronization between transmitter and receiver**
 
