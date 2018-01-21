@@ -1,6 +1,6 @@
 ## 01/21/2018
 
-**Issues tackled : Synchronization between transmitter and receiver**
+**Synchronization between transmitter and receiver**
 
 After consulting Professor Hoerning and Professor Keene, we realize that synchronization between the transmitter and the receiver is the best first step to take in implementing the testbench. Although in real life the transmitter and receiver are hardly synchronized, we should test on a laxer environment before making the testing more realistic. 
 
