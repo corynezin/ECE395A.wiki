@@ -13,7 +13,7 @@ According to the [schematics](https://wiki.analog.com/_media/resources/eval/user
 Comparison between linux and no-OS driver : https://wiki.analog.com/resources/tools-software/linux-drivers/iio-transceiver/ad9361-customization 
 
 
-** Huffman Encoding as Method of Compression**
+**Huffman Encoding as Method of Compression**
 
 We are currently looking into using Huffman encoding to reduce the number of bits needed to represent the weights in the matrix multiply layers . The current hardware limitation is the number of BRAMs available (we have around 30% left after 1st and 2nd convolutional layer is implemented). We can use huffman encoding to give each 8-bit weight a variable length code such that we can reduce the number of BRAM used. We used matlab to convert current weights to fixed point numbers and test out different representation to achieve the optimal result. 
 
