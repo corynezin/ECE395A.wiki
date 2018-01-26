@@ -35,7 +35,7 @@ The T-piece from the waveform generator reduces the signal by 3 dB,i.e. at both 
 
 We removed the crystal oscillator on the receiver so that we can put in our own external reference clock. The total attenuation is 16 dB at the receiver.
 
-** Communication between two Zedboards**
+**Communication between two Zedboards**
 
 The SDR library takes up a lot of space on the zedboard. To mitigate the issue, we are going to connect two zedboards together, one for receiving signals and displaying outputs, the other for neural network implementation. The current contenders for communication include:
 
@@ -44,3 +44,49 @@ The SDR library takes up a lot of space on the zedboard. To mitigate the issue, 
 * Digilent PMOD (TM) connectors
 
 Ethernet seems to be the best here since it is a relatively simple stack for the task
+
+### 01/26/2018
+
+**Hyper-parameter Optimization**
+Due to concerns of high memory usage and and the low memory capacity of the ZedBoard, we investigated shrinking the neural network architecture originally laid out.  The bulk of memory requirements lie in the second convolutional layer and the first fully connected layer.  To reduce memory usage, we re-trained the neural net with the following modifications:
+* Reduce size of fully connected layer by a factor of 2
+* Reduce size of fully connected layer by a factor of 4
+* Reduce size of fully connected layer by a factor of 2 and convolutional layer by a factor of 2
+We observed that the test accuracy changed very little (by less than a percent for most SNRs) and thus we decided to investigate other modifications.
+
+* 1 fully connected layer
+  * (1/2)FC
+  * (1/2)CV
+  * (1/4)FC
+  * (1/4)CV
+  * (1/2)FC(1/2)CV
+  * (1/4)FC(1/2)CV
+  * (1/4)FC(1/4)CV
+  * (1/2)FC(1/4)
+* 2 fully connected layer
+  * (1/2)FC
+  * (1/2)CV
+  * (1/4)FC
+  * (1/4)CV
+  * (1/2)FC(1/2)CV
+  * (1/4)FC(1/2)CV
+  * (1/4)FC(1/4)CV
+  * (1/2)FC(1/4)
+* 3 fully connected layer
+  * (1/2)FC
+  * (1/2)CV
+  * (1/4)FC
+  * (1/4)CV
+  * (1/2)FC(1/2)CV
+  * (1/4)FC(1/2)CV
+  * (1/4)FC(1/4)CV
+  * (1/2)FC(1/4)
+* 4 fully connected layer
+  * **(1/2)FC**
+  * (1/2)CV
+  * **(1/4)FC**
+  * (1/4)CV
+  * **(1/2)FC(1/2)CV**
+  * (1/4)FC(1/2)CV
+  * (1/4)FC(1/4)CV
+  * (1/2)FC(1/4)
