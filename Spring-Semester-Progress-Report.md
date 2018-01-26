@@ -35,7 +35,7 @@ The T-piece from the waveform generator reduces the signal by 3 dB,i.e. at both 
 
 We removed the crystal oscillator on the receiver so that we can put in our own external reference clock. The total attenuation is 16 dB at the receiver.
 
-**Huffman Encoding as Method of Compression**
+** Communication between two Zedboards**
 
 The SDR library takes up a lot of space on the zedboard. To mitigate the issue, we are going to connect two zedboards together, one for receiving signals and displaying outputs, the other for neural network implementation. The current contenders for communication include:
 
