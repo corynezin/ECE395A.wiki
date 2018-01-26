@@ -18,3 +18,12 @@ Comparison between linux and no-OS driver : https://wiki.analog.com/resources/to
 We are currently looking into using Huffman encoding to reduce the number of bits needed to represent the weights in the matrix multiply layers . The current hardware limitation is the number of BRAMs available (we have around 30% left after 1st and 2nd convolutional layer is implemented). We can use huffman encoding to give each 8-bit weight a variable length code such that we can reduce the number of BRAM used. We used matlab to convert current weights to fixed point numbers and test out different representation to achieve the optimal result. 
 
 In huffman encoding, we are trading off between accuracy and overflow/underflow occurences. If we maximize the accuracy, the coding can overflow/underflow very easily, which is observed by the peaks at the ends of the spectrum. We found that the optimal result is Q(2.6) . 
+
+
+We are currently trying to synchronize the transmitter and receiver with a waveform generator. We are having trouble because the transmitter and the receiver has different power requirements for the clock input. According to the [transmitter documentation](http://files.ettus.com/manual/page_usrp2.html#usrp2_hw_leds), it needs 0-15 dBm for reference clock or 3.3-5 Vpp for PPS, while the receiver takes in a voltage of 1.3 Vpp max. The output voltage from the 10 MHz output of the waveform generator is around 1.6 V
+We need to start with a high voltage to match the power requirement of the transmitter, but need extra attenuators to match the power requirement of the receiver.  We need an extra attenuator of 10 dB. 
+To test the transmitter with the external clock, we used a matched load with 50 ohms to simulate the presence of a load at the T piece. It worked at 7 Vpp (shown as 3.5 Vpp on the waveform generator)
+The T-piece from the waveform generator reduces the signal by 3 dB,i.e. at both ends the signal voltage is 3.5 Vpp. If we reduce by 10 dB, the effective voltage at the receiver is somewhere between 1-1.3 Vpp 
+20 * log10(3.5/1.3) = 8.60
+20 * log10(3.5/1.0) = 10.9 
+We removed the crystal oscillator on the receiver so that we can put in our own external reference clock. The total attenuation is 16 dB at the receiver.
