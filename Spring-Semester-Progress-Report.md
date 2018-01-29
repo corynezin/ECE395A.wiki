@@ -60,6 +60,8 @@ We observed that the test accuracy changed very little (by less than a percent f
 
 ![Performance Picture](https://github.com/corynezin/ECE395A/blob/master/images/performance_picture.png)
 
+The numbers show the area under curve of each architecture. The color scheme goes from red to green, red indicating a smaller area under curve, and green indicating a larger area under curve.
+
 These results shows us some insights regarding modifications on our current neural net:
 
 1. Performance becomes poorer when the size of the fully connected layers decrease
