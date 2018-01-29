@@ -60,4 +60,9 @@ We observed that the test accuracy changed very little (by less than a percent f
 
 ![Performance Picture](https://github.com/corynezin/ECE395A/blob/master/images/performance_picture.png)
 
+These results shows us some insights regarding modifications on our current neural net:
+
+1. Performance becomes poorer when the size of the fully connected layers decrease
+2. Although the original architecture has more robust results, we can achieve similar, if not better results, with smaller and less convolution layers. A good compromise seems to be quartering the convolution layers and halfing the fully connected layers. 
+
 
