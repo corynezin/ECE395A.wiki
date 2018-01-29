@@ -54,39 +54,10 @@ Due to concerns of high memory usage and and the low memory capacity of the ZedB
 * Reduce size of fully connected layer by a factor of 2 and convolutional layer by a factor of 2
 We observed that the test accuracy changed very little (by less than a percent for most SNRs) and thus we decided to investigate other modifications.
 
-* 1 fully connected layer
-  * (1/2)FC
-  * (1/2)CV
-  * (1/4)FC
-  * (1/4)CV
-  * (1/2)FC(1/2)CV
-  * (1/4)FC(1/2)CV
-  * (1/4)FC(1/4)CV
-  * (1/2)FC(1/4)
-* 2 fully connected layer
-  * (1/2)FC
-  * (1/2)CV
-  * (1/4)FC
-  * (1/4)CV
-  * (1/2)FC(1/2)CV
-  * (1/4)FC(1/2)CV
-  * (1/4)FC(1/4)CV
-  * (1/2)FC(1/4)
-* 3 fully connected layer
-  * (1/2)FC
-  * (1/2)CV
-  * (1/4)FC
-  * (1/4)CV
-  * (1/2)FC(1/2)CV
-  * (1/4)FC(1/2)CV
-  * (1/4)FC(1/4)CV
-  * (1/2)FC(1/4)
-* 4 fully connected layer
-  * **(1/2)FC**
-  * (1/2)CV
-  * **(1/4)FC**
-  * (1/4)CV
-  * **(1/2)FC(1/2)CV**
-  * (1/4)FC(1/2)CV
-  * (1/4)FC(1/4)CV
-  * (1/2)FC(1/4)
+### 01/29/2018
+
+**Hyper-parameter Optimization Results**
+
+![Performance Picture](https://github.com/corynezin/ECE395A/blob/master/images/performance_picture.png)
+
+
