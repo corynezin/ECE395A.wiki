@@ -67,4 +67,7 @@ These results shows us some insights regarding modifications on our current neur
 1. Performance becomes poorer when the size of the fully connected layers decrease
 2. Although the original architecture has more robust results, we can achieve similar, if not better results, with smaller and less convolution layers. A good compromise seems to be quartering the convolution layers and halfing the fully connected layers. 
 
+### 01/30/2018
+
+[Link to ad9361 documentation](http://www.farnell.com/datasheets/2007082.pdf)
 
