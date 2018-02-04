@@ -82,3 +82,24 @@ These results shows us some insights regarding modifications on our current neur
   quantize_nodes  
   strip_unused_nodes'
 
+* We successfully run a test with the quantized neural network (8 bits) and obtained the following curve:
+
+![NN Picture](https://github.com/corynezin/ECE395A/blob/ac09d99c814c1c7443f1e81897cce7387267e908/images/quantized_performance.png)
+
+It shows that MAIA and O'Shea's model obtain a similar performance. And it retains satisfactory performance in a quantized setting
+
+* We also quantified the amount of memory we saved with the new model
+![Weights Picture](https://github.com/corynezin/ECE395A/blob/11c5906e3d04ea43594fbdf165f435dc52510460/images/shrinked_utilization.png)
+
+* Note that the y-axis of the graph is in log scale
+* We saved a total of 89% with the new model, details are as follow:
+
+|Layer|MAIA|O'Shea|% saved|
+|:---:|:---:|:---:|:---:|
+|Conv1|512|2048|75%|
+|Conv2|8192|131072|94%|
+|FC1|22592|180352|87%|
+|FC2|2080|8256|74%|
+|FC3|330|2080|84%|
+|FC4|0|330|100%|
+|Total|33707|324138|89%|
