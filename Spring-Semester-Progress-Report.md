@@ -71,3 +71,14 @@ These results shows us some insights regarding modifications on our current neur
 
 [Link to ad9361 documentation](http://www.farnell.com/datasheets/2007082.pdf)
 
+
+### 02/02/2018
+
+* Built the TensorFlow Graph Transform Tool from source in order to quantize weights and nodes in CNN graph to 8 bits.
+* Ran a basic test to confirm that the quantized graph is capable of running.
+* Command: bazel-bin/tensorflow/tools/graph_transforms/transform_graph --in_graph=../frozen_mc-99.pb --out_graph=quantized_mc-99.pb --inputs='Placeholder' --outputs='dense_3/BiasAdd' --transforms='
+  add_default_attributes
+  quantize_weights
+  quantize_nodes  
+  strip_unused_nodes'
+
