@@ -103,3 +103,6 @@ It shows that MAIA and O'Shea's model obtain a similar performance. And it retai
 |FC3|330|2080|84%|
 |FC4|0|330|100%|
 |Total|33707|324138|89%|
+
+### 02/06/2018
+Attempted to generate a 20 MHz square wave using a crystal oscillator.  Oscillator signal was not clean, attempted to make it square using a high speed comparator (LM319) and an inverter (74LS04), both experiments unsuccessful.  
