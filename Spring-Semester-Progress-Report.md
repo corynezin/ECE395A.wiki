@@ -109,3 +109,9 @@ Attempted to generate a 20 MHz square wave using a crystal oscillator.  Oscillat
 
 ###02/09/2018
 * Used hardware attenuator instead of software attenuator (lose precision in software attenuation)
+
+**Making Clocks**
+
+We are currently trying to make a clock that can generate 10MHz (for the transmitter) and 20MHz (for the receiver). This is because USRP works well with 10MHz, while we have been unsuccessful with the receiver at 10MHz. We believe that this is because 10Mhz is the absolute minimum that the receiver can run at. If we use a clock that oscillates closer to 40MHz we might be able to get it to operate. 
+
+The clock is built with 3 inverters ring oscillator and a dual JK flipflop (operates like a 2 bit counter, the MSB is the slower clock while the LSB is the faster clock). We experimented with connecting the JK flipflop and realize a disturbance of the signal that seems to be oscillating at 50 kHz. We used a battery pack and used the waveform generator of the oscilloscope and the problem still persist. We accidentally shaked the oscillator and the noise disappears, hinting that the oscilloscope might be the problem. Next step is to change the oscillscope, build the inverter ring oscillator and test it all together. 
