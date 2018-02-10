@@ -107,7 +107,7 @@ It shows that MAIA and O'Shea's model obtain a similar performance. And it retai
 ### 02/06/2018
 Attempted to generate a 20 MHz square wave using a crystal oscillator.  Oscillator signal was not clean, attempted to make it square using a high speed comparator (LM319) and an inverter (74LS04), both experiments unsuccessful.  
 
-###02/09/2018
+### 02/09/2018
 * Used hardware attenuator instead of software attenuator (lose precision in software attenuation)
 
 **Making Clocks**
