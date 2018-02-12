@@ -115,3 +115,10 @@ Attempted to generate a 20 MHz square wave using a crystal oscillator.  Oscillat
 We are currently trying to make a clock that can generate 10MHz (for the transmitter) and 20MHz (for the receiver). This is because USRP works well with 10MHz, while we have been unsuccessful with the receiver at 10MHz. We believe that this is because 10Mhz is the absolute minimum that the receiver can run at. If we use a clock that oscillates closer to 40MHz we might be able to get it to operate. 
 
 The clock is built with 3 inverters ring oscillator and a dual JK flipflop (operates like a 2 bit counter, the MSB is the slower clock while the LSB is the faster clock). We experimented with connecting the JK flipflop and realize a disturbance of the signal that seems to be oscillating at 50 kHz. We used a battery pack and used the waveform generator of the oscilloscope and the problem still persist. We accidentally shaked the oscillator and the noise disappears, hinting that the oscilloscope might be the problem. Next step is to change the oscillscope, build the inverter ring oscillator and test it all together. 
+
+### 02/11/2018
+
+**Making Clocks**
+We are still making clocks. We tested a 74LS04 ring oscillator with 3 inverters and different intermediate caps that connect to the ground. We tested 10pF, 22pF, 33pF 47 pF, 68pF and 100pF and the best one is 33 pF (We also took pics of the oscilloscope). 33pF gives around 22 MHz, which is the frequency that we need. 
+
+However, the voltage emitted by the ring oscillator is very low, hence we need to amplify it. We tried to connect the output of the oscillation with a common emitter but it didn't work. We are going to try a darlington pair next. 
