@@ -119,6 +119,15 @@ The clock is built with 3 inverters ring oscillator and a dual JK flipflop (oper
 ### 02/11/2018
 
 **Making Clocks**
+
 We are still making clocks. We tested a 74LS04 ring oscillator with 3 inverters and different intermediate caps that connect to the ground. We tested 10pF, 22pF, 33pF 47 pF, 68pF and 100pF and the best one is 33 pF (We also took pics of the oscilloscope). 33pF gives around 22 MHz, which is the frequency that we need. 
 
 However, the voltage emitted by the ring oscillator is very low, hence we need to amplify it. We tried to connect the output of the oscillation with a common emitter but it didn't work. We are going to try a darlington pair next. 
+
+### 02/20/2018
+
+**New Clock**
+
+Current plan is to keep the 40MHz clock and use that clock to clock USRP SDR. The applications engineer at AD says to download and install the newest support for the SDR, so we used that. However, I keep on seeing critical warning to use another version of vivado (2016.4 instead of 2016.2), but i'm gonna avoid that unless its absolutely necesary.
+
+
