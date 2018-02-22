@@ -130,4 +130,15 @@ However, the voltage emitted by the ring oscillator is very low, hence we need t
 
 Current plan is to keep the 40MHz clock and use that clock to clock USRP SDR. The applications engineer at AD says to download and install the newest support for the SDR, so we used that. However, I keep on seeing critical warning to use another version of vivado (2016.4 instead of 2016.2), but i'm gonna avoid that unless its absolutely necesary.
 
+### 02/22/2018
 
+**Slope-Bias Loader**
+Multiplication in the Slope-Bias format is complicated and about four times as expensive as regular multiplication.  As a result, we decided to use slope-bias only as a "compression" method.  That is, all neural net coefficients are stored in implicit slope-bias 8 bit format, but upon being loaded, are converted to a 32 bit Qn.m(6.26) format.  Let's go through a simple example:
+
+Suppose we want to store number with slope 0.01948 and bias 7.  This gives a range of 4.50656 to 9.47396.  If we want to store the real value 5.4923, the closest representable number is 5.50004 which is represented with an integer of -77 = 10110011_2 (you can confirm -77 * 0.01948 + 7 = 5.50005).  We can approximately represent the slope as 1276 * 2^-16 = 0.00195.  Our loader converts with just integer multiplications, adds and bit shifts:
+
+tmp = (1276 * -77) = -98252
+tmp = tmp*2^10 + 7
+
+tmp = 128 * -77 ( = -98252_10 = 11111111111111101000000000110100_2 )
+tmp = tmp << (26-16) + 7 ( = -1.49920654297 + 7 = 5.50079 = 11111010000000001101000000000000_6.26 )
