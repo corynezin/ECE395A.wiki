@@ -138,7 +138,13 @@ Multiplication in the Slope-Bias format is complicated and about four times as e
 Suppose we want to store number with slope 0.01948 and bias 7.  This gives a range of 4.50656 to 9.47396.  If we want to store the real value 5.4923, the closest representable number is 5.50004 which is represented with an integer of -77 = 10110011_2 (you can confirm -77 * 0.01948 + 7 = 5.50005).  We can approximately represent the slope as 1276 * 2^-16 = 0.00195.  Our loader converts with just integer multiplications, adds and bit shifts:
 
 tmp = (1276 * -77) = -98252
-tmp = tmp*2^10 + 7
+
+tmp = tmp*2^10 + 7 << 26
 
 tmp = 128 * -77 ( = -98252_10 = 11111111111111101000000000110100_2 )
+
 tmp = tmp << (26-16) + 7 ( = -1.49920654297 + 7 = 5.50079 = 11111010000000001101000000000000_6.26 )
+
+### 02/25/2018
+
+The slope bias loader has been implemented and verified for a small test case - performing the calculation shown above.  Currently the implementation uses a DSP slice to carry out multiplication, however this could easily be replaced by a multiplierless multiplier given that the slope adjustment factor never changes, and there are relatively few of them.  The slope bias loader was integrated into the second convolutional and implementation was run giving another resource utilization count.  LUT usage increased due to the increased memory requirements resulting from increasing bit widths.
