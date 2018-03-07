@@ -148,3 +148,7 @@ tmp = tmp << (26-16) + 7 ( = -1.49920654297 + 7 = 5.50079 = 11111010000000001101
 ### 02/25/2018
 
 The slope bias loader has been implemented and verified for a small test case - performing the calculation shown above.  Currently the implementation uses a DSP slice to carry out multiplication, however this could easily be replaced by a multiplierless multiplier given that the slope adjustment factor never changes, and there are relatively few of them.  The slope bias loader was integrated into the second convolutional and implementation was run giving another resource utilization count.  LUT usage increased due to the increased memory requirements resulting from increasing bit widths.
+
+### 03/06/2018
+Created poster showcasing our project.
+![Second MAIA Poster](https://github.com/corynezin/ECE395A/blob/master/images/page01.jpg)
