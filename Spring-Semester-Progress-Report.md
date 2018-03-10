@@ -152,3 +152,11 @@ The slope bias loader has been implemented and verified for a small test case - 
 ### 03/06/2018
 Created poster showcasing our project.
 ![Second MAIA Poster](https://github.com/corynezin/ECE395A/blob/master/images/page01.jpg)
+
+
+### 03/ 09/2018
+
+* Looking into using HackRF as a transmitter. Can modify firmware to accomodate a 40MHz Clock:
+(https://github.com/mossmann/hackrf/wiki/Operating-System-Tips)
+
+Download latest hackRF release and flash the hackRF
