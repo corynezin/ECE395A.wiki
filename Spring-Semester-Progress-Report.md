@@ -166,5 +166,5 @@ Download latest hackRF release and flash the hackRF
 **Recreating O'Shea's data**
 We are trying to recreate O'Shea's model to see whether it is going to work on our dataset. First we downloaded the code he use to generate the data set (https://github.com/radioML/dataset) and install dependencies, including:
 
-* gr-mediatools (https://github.com/osh/gr-mediatools)
+* gr-mediatools (https://github.com/osh/gr-mediatools) (cmake, sudo make, sudo make install)
 * libavcodec-dev and libavformat-dev
