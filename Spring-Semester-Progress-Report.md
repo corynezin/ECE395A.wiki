@@ -160,3 +160,11 @@ Created poster showcasing our project.
 (https://github.com/mossmann/hackrf/wiki/Operating-System-Tips)
 
 Download latest hackRF release and flash the hackRF
+
+### 03/20/2018
+
+**Recreating O'Shea's data**
+We are trying to recreate O'Shea's model to see whether it is going to work on our dataset. First we downloaded the code he use to generate the data set (https://github.com/radioML/dataset) and install dependencies, including:
+
+* gr-mediatools (https://github.com/osh/gr-mediatools)
+* libavcodec-dev and libavformat-dev
