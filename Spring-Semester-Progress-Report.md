@@ -192,7 +192,7 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 * Slopes and biases of different layers
 
 |Layer|Slope|bias|range|og_range|
-|:---:|:---:|:---:|:----:|
+|:---:|:---:|:---:|:----:|:---:|
 |Conv1_kernel|0.011647481960784313|0.12306129098039231|(-1.3678163999999997, 1.6022915)|(-1.20379,1.13975)|
 |Conv2_kernel|0.11101375686274512|-5.10663212156863|(-19.316393000000005, 8.992115)|(-15.0054,6.13606)|
 |FC1_kernel|0.1185932|-4.6251354|(-19.805065, 10.436201)|(-20.2802, 8.19734)|
