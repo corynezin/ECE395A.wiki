@@ -169,3 +169,4 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 * gr-mediatools (https://github.com/osh/gr-mediatools) (cmake, sudo make, sudo make install)
 * libavcodec-dev and libavformat-dev
 * swig
+* order of the modulation schemes: ['8PSK', 'AM-DSB', 'AM-SSB', 'BPSK', 'CPFSK', 'GFSK', 'PAM4', 'QAM16', 'QAM64', 'QPSK', 'WBFM']
