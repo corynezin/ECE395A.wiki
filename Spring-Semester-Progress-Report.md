@@ -179,28 +179,28 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 ## 03/21/2018
 * working on extracting all the weights in slope bias formats: 
 * Variables in tensorflow:
-  1. <tf.Variable 'LogReg/conv0/kernel:0' shape=(2, 8, 1, 32) dtype=float32_ref> (-1.20379,1.13975)
-  2. <tf.Variable 'LogReg/conv1/kernel:0' shape=(1, 16, 32, 16) dtype=float32_ref>, (-15.0054,6.13606)
-  3. <tf.Variable 'LogReg/dense0/kernel:0' shape=(352, 64) dtype=float32_ref> (-20.2802, 8.19734)
-  4. <tf.Variable 'LogReg/dense0/bias:0' shape=(64,) dtype=float32_ref> (-6.3408,4.71503)
-  5. <tf.Variable 'LogReg/dense1/kernel:0' shape=(64, 32) dtype=float32_ref> (-10.6151, 3.62352)
-  6. <tf.Variable 'LogReg/dense1/bias:0' shape=(32,) dtype=float32_ref> (-5.56438, 1.09346)
-  7. <tf.Variable 'LogReg/dense3/kernel:0' shape=(32, 10) dtype=float32_ref> (-24.6827, 0.816255)
-  8. <tf.Variable 'LogReg/dense3/bias:0' shape=(10,) dtype=float32_ref> (-0.68855, 0.500644)
+  1. <tf.Variable 'LogReg/conv0/kernel:0' shape=(2, 8, 1, 32) dtype=float32_ref> 
+  2. <tf.Variable 'LogReg/conv1/kernel:0' shape=(1, 16, 32, 16) dtype=float32_ref>, 
+  3. <tf.Variable 'LogReg/dense0/kernel:0' shape=(352, 64) dtype=float32_ref> 
+  4. <tf.Variable 'LogReg/dense0/bias:0' shape=(64,) dtype=float32_ref> 
+  5. <tf.Variable 'LogReg/dense1/kernel:0' shape=(64, 32) dtype=float32_ref> 
+  6. <tf.Variable 'LogReg/dense1/bias:0' shape=(32,) dtype=float32_ref> 
+  7. <tf.Variable 'LogReg/dense3/kernel:0' shape=(32, 10) dtype=float32_ref> 
+  8. <tf.Variable 'LogReg/dense3/bias:0' shape=(10,) dtype=float32_ref> 
 
 
 * Slopes and biases of different layers
 
-|Layer|Slope|bias|range|
+|Layer|Slope|bias|range|og_range|
 |:---:|:---:|:---:|:----:|
-|Conv1_kernel|-1.3678164|1.6022915|(-172.11039129999997, 176.6827907)|
-|Conv2_kernel|-19.316393|8.992115|(-2444.189796, 2481.490419)|
-|FC1_kernel|-19.805065|10.436201|(-2504.807054, 2545.484521)|
-|FC1_biases|-6.361307|4.7888618|(-803.0971272, 819.0361578)|
-|FC2_kernel|-6.4925165|2.1303568|(-822.4192387, 833.1724687999999)|
-|FC2_biases|-7.2931013|0.80576986|(-925.41809524, 934.32273626)|
-|FC3_kernel|-21.239305|0.72261816|(-2696.6691168400002, 2719.35365816)|
-|FC3_biases|-0.58195525|0.28624138|(-73.62207537, 74.77651338000001)|
+|Conv1_kernel|0.011647481960784313|0.12306129098039231|(-1.3678163999999997, 1.6022915)|(-1.20379,1.13975)|
+|Conv2_kernel|0.11101375686274512|-5.10663212156863|(-19.316393000000005, 8.992115)|(-15.0054,6.13606)|
+|FC1_kernel|0.1185932|-4.6251354|(-19.805065, 10.436201)|(-20.2802, 8.19734)|
+|FC1_biases|0.04372615215686274|-0.7643595239215681|(-6.361306999999999, 4.7888618)|(-6.3408,4.71503)|
+|FC2_kernel|0.03381518941176471|-2.1641722552941176|(-6.492516500000001, 2.1303568)|(-10.6151, 3.62352)|
+|FC2_biases|0.03176027905882353|-3.227785580470589|(-7.293101300000001, 0.8057698599999998)|(-5.56438, 1.09346)|
+|FC3_kernel|0.0861251888627451|-10.215280825568628|(-21.239305, 0.7226181599999997)|(-24.6827, 0.816255)|
+|FC3_biases|0.0034046926666666667|-0.1461545886666667|(-0.58195525, 0.28624138)|(-0.68855, 0.500644)|
 
 
 
