@@ -187,3 +187,18 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
   6. <tf.Variable 'LogReg/dense1/bias:0' shape=(32,) dtype=float32_ref>
   7. <tf.Variable 'LogReg/dense3/kernel:0' shape=(32, 10) dtype=float32_ref>
   8. <tf.Variable 'LogReg/dense3/bias:0' shape=(10,) dtype=float32_ref>]
+
+
+* Slopes and biases of different layers
+
+|Layer|Slope|bias|range|
+|:---:|:---:|:---:|:----:|
+|Conv1_kernel|-1.3678164|1.6022915|
+|Conv2_kernel|-19.316393|8.992115|
+|FC1_kernel|-19.805065|10.436201|
+|FC1_biases|-6.361307|4.7888618|
+|FC2_kernel|-6.4925165|2.1303568|
+|FC2_biases|-7.2931013|0.80576986|
+|FC3_kernel|-21.239305|0.72261816|
+|FC3_biases|-0.58195525|0.28624138|
+
