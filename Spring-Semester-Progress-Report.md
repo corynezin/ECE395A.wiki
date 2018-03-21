@@ -202,7 +202,7 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 |FC3_kernel|0.0861251888627451|-10.215280825568628|(-21.239305, 0.7226181599999997)|(-24.6827, 0.816255)|
 |FC3_biases|0.0034046926666666667|-0.1461545886666667|(-0.58195525, 0.28624138)|(-0.68855, 0.500644)|
 
-
+* use Q(6.26) for all fixed point representation
 
 
 
