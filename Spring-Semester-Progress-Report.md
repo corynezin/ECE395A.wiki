@@ -170,3 +170,5 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 * libavcodec-dev and libavformat-dev
 * swig
 * order of the modulation schemes: ['8PSK', 'AM-DSB', 'AM-SSB', 'BPSK', 'CPFSK', 'GFSK', 'PAM4', 'QAM16', 'QAM64', 'QPSK', 'WBFM']
+* running command:  CUDA_VISIBLE_DEVICES=0 python3 train_3.py --fcunits 64 32 --lcunits 32 16 --ckptdir ckpt_32_32_64_32 --logdir log_32_32_64_32 --training n
+
