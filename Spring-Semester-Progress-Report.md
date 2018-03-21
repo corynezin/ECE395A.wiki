@@ -179,14 +179,14 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 ## 03/21/2018
 * working on extracting all the weights in slope bias formats: 
 * Variables in tensorflow:
-  1. <tf.Variable 'LogReg/conv0/kernel:0' shape=(2, 8, 1, 32) dtype=float32_ref>
-  2. <tf.Variable 'LogReg/conv1/kernel:0' shape=(1, 16, 32, 16) dtype=float32_ref>, 
-  3. <tf.Variable 'LogReg/dense0/kernel:0' shape=(352, 64) dtype=float32_ref>
-  4. <tf.Variable 'LogReg/dense0/bias:0' shape=(64,) dtype=float32_ref>
-  5. <tf.Variable 'LogReg/dense1/kernel:0' shape=(64, 32) dtype=float32_ref>
-  6. <tf.Variable 'LogReg/dense1/bias:0' shape=(32,) dtype=float32_ref>
-  7. <tf.Variable 'LogReg/dense3/kernel:0' shape=(32, 10) dtype=float32_ref>
-  8. <tf.Variable 'LogReg/dense3/bias:0' shape=(10,) dtype=float32_ref>]
+  1. <tf.Variable 'LogReg/conv0/kernel:0' shape=(2, 8, 1, 32) dtype=float32_ref> (-1.20379,1.13975)
+  2. <tf.Variable 'LogReg/conv1/kernel:0' shape=(1, 16, 32, 16) dtype=float32_ref>, (-15.0054,6.13606)
+  3. <tf.Variable 'LogReg/dense0/kernel:0' shape=(352, 64) dtype=float32_ref> (-20.2802, 8.19734)
+  4. <tf.Variable 'LogReg/dense0/bias:0' shape=(64,) dtype=float32_ref> (-6.3408,4.71503)
+  5. <tf.Variable 'LogReg/dense1/kernel:0' shape=(64, 32) dtype=float32_ref> (-10.6151, 3.62352)
+  6. <tf.Variable 'LogReg/dense1/bias:0' shape=(32,) dtype=float32_ref> (-5.56438, 1.09346)
+  7. <tf.Variable 'LogReg/dense3/kernel:0' shape=(32, 10) dtype=float32_ref> (-24.6827, 0.816255)
+  8. <tf.Variable 'LogReg/dense3/bias:0' shape=(10,) dtype=float32_ref> (-0.68855, 0.500644)
 
 
 * Slopes and biases of different layers
