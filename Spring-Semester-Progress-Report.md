@@ -175,3 +175,15 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 * I modified O'Shea's script so that it generates only 100 samples of BPSK, QPSK and 8PSK respectively. I also modify it so that it uses the built in modulator instead of transmitter mapper that o'shea uses
 * INTERESTING RESULTS: When I used the built in modulator in GNU radio in O'Shea's script, the accuracy tanked at all SNRs, so its nothing wrong with the transmission but something wrong with the data itself. 
 * https://github.com/gr-vt/gr-mapper
+
+## 03/21/2018
+* working on extracting all the weights in slope bias formats: 
+* Variables in tensorflow:
+  1. <tf.Variable 'LogReg/conv0/kernel:0' shape=(2, 8, 1, 32) dtype=float32_ref>
+  2. <tf.Variable 'LogReg/conv1/kernel:0' shape=(1, 16, 32, 16) dtype=float32_ref>, 
+  3. <tf.Variable 'LogReg/dense0/kernel:0' shape=(352, 64) dtype=float32_ref>
+  4. <tf.Variable 'LogReg/dense0/bias:0' shape=(64,) dtype=float32_ref>
+  5. <tf.Variable 'LogReg/dense1/kernel:0' shape=(64, 32) dtype=float32_ref>
+  6. <tf.Variable 'LogReg/dense1/bias:0' shape=(32,) dtype=float32_ref>
+  7. <tf.Variable 'LogReg/dense3/kernel:0' shape=(32, 10) dtype=float32_ref>
+  8. <tf.Variable 'LogReg/dense3/bias:0' shape=(10,) dtype=float32_ref>]
