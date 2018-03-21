@@ -173,3 +173,4 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 * running command:  CUDA_VISIBLE_DEVICES=0 python3 train_3.py --fcunits 64 32 --lcunits 32 16 --ckptdir ckpt_32_32_64_32 --logdir log_32_32_64_32 --training n
 * I modified O'Shea's script so that it generates only 100 samples of BPSK, QPSK and 8PSK respectively. I also modify it so that it uses the built in modulator instead of transmitter mapper that o'shea uses
 * INTERESTING RESULTS: When I used the built in modulator in GNU radio in O'Shea's script, the accuracy tanked at all SNRs, so its nothing wrong with the transmission but something wrong with the data itself. 
+* https://github.com/gr-vt/gr-mapper
