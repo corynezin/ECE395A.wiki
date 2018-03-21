@@ -203,6 +203,17 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 |FC3_biases|0.0034046926666666667|-0.1461545886666667|(-0.58195525, 0.28624138)|(-0.68855, 0.500644)|
 
 * use Q(6.26) for all fixed point representation
+* Obtained all the relevant nodes to see whether Q(6.26) will lead to overflow or underflow
+  * 17 Tensor("LogReg/conv0/convolution:0", shape=(?, 1, 121, 32), dtype=float32)
+  * 35 Tensor("LogReg/conv1/convolution:0", shape=(?, 1, 45, 16), dtype=float32)
+  * 52 Tensor("LogReg/Flatten/Reshape:0", shape=(?, 352), dtype=float32)
+  * 67 Tensor("LogReg/dense0/MatMul:0", shape=(?, 64), dtype=float32)
+  * 68 Tensor("LogReg/dense0/BiasAdd:0", shape=(?, 64), dtype=float32)
+  * 84 Tensor("LogReg/dense1/MatMul:0", shape=(?, 32), dtype=float32)
+  * 85 Tensor("LogReg/dense1/BiasAdd:0", shape=(?, 32), dtype=float32)
+  * 101 Tensor("LogReg/dense3/MatMul:0", shape=(?, 10), dtype=float32)
+  * 102 Tensor("LogReg/dense3/BiasAdd:0", shape=(?, 10), dtype=float32)
+
 
 
 
