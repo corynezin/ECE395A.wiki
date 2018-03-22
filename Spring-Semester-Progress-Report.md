@@ -216,6 +216,7 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 
 * 1st Conv Layer: conv_relu_maxpool
 * All the coefficients are stored in ECE395A/VHDL/coeffcients
+* Input needs to be Q(1.15)
 
 
 
