@@ -156,5 +156,17 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 * All the coefficients are stored in ECE395A/VHDL/coeffcients
 * Input needs to be Q(1.15)
 
+## 03/24/2018
 
+**Model Analysis**
+* We did a histogram analysis on the model weights and biases as well as the outputs to figure out the fixed point scheme we are going to use. We tested the distribution of the output by testing it with 120000 samples. Preliminary results showed that the weights range between -21 to 20 maximum, and we calculated the corresponding slopes and biases for those results.
+* The outputs of each layer are proved to be more problematic because they span a wider range. The current plan is to saturate them because the large outputs are mostly outliers.
 
+**Problems with transmitter**
+* When we modify O'Shea's script with built in modulators in GNU Radio, the performance tanks! We think that it might be due to the fact that O'Shea uses his own custom modulator rather than the built in ones.
+*  Therefore we incorpoated O'Shea's script into the script developed last semester and we start to achieve satisfactory reports.
+* We can actually classify BPSK for a while. However, it sometimes gets confused with PAM4, which is to be expected because they are so similar to one another. 
+*  We can also classify QAM16, but again it gets confused with QAM64 because their modulation scheme is so similar!
+* However, if we make more than 20 consecutive classifications, the outputs starts to look weird. We are currently looking at an SDR sample to reduce such issues. 
+  * http://www.mathworks.com/help/comm/examples/qpsk-transmitter-and-receiver-1.html#zmw57dd0e8033
+  * https://wiki.analog.com/resources/tools-software/linux-software/libiio/clients/qpsk_example
