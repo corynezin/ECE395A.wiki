@@ -170,3 +170,9 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 * However, if we make more than 20 consecutive classifications, the outputs starts to look weird. We are currently looking at an SDR sample to reduce such issues. 
   * http://www.mathworks.com/help/comm/examples/qpsk-transmitter-and-receiver-1.html#zmw57dd0e8033
   * https://wiki.analog.com/resources/tools-software/linux-software/libiio/clients/qpsk_example
+
+
+## 03/27/2018
+
+Professor Keene suggested that the main problem with our setup is carrier frequency drift. He first suggested that we connect the two board together with a 3dB attenuator and evaluate the graph. BPSK appears sometimes, but CPFSK produces very good results. (in terms of replicating the constellation) That shows that the transmitter and receiver are not broken and the next step is to calibrate the frequency offset between the two devices. 
+
