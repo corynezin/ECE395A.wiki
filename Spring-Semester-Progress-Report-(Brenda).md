@@ -176,3 +176,12 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 
 Professor Keene suggested that the main problem with our setup is carrier frequency drift. He first suggested that we connect the two board together with a 3dB attenuator and evaluate the graph. BPSK appears sometimes, but CPFSK produces very good results. (in terms of replicating the constellation) That shows that the transmitter and receiver are not broken and the next step is to calibrate the frequency offset between the two devices. 
 
+## 03/29/2018
+
+The more urgent thing to do right now is to be able to incorporate Cory's VHDL code into my code, so I'm going to figure out how to interface his code with mine. I am currently looking at this useful tutorial:
+
+http://www.fpgadeveloper.com/2014/08/using-the-axi-dma-in-vivado.html 
+
+Where there are multiple AXI buses going on and its writing & reading from a FIFO
+
+Current plan is to use Full AXI for burst transfer of data, have AXI-Lite to control whether to reset the whole PL system or write to the FIFO. At the end I'm also going to use AXI-lite to transfer the result and result_ready back to PS
