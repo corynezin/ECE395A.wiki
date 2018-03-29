@@ -176,7 +176,7 @@ We are trying to recreate O'Shea's model to see whether it is going to work on o
 
 Professor Keene suggested that the main problem with our setup is carrier frequency drift. He first suggested that we connect the two board together with a 3dB attenuator and evaluate the graph. BPSK appears sometimes, but CPFSK produces very good results. (in terms of replicating the constellation) That shows that the transmitter and receiver are not broken and the next step is to calibrate the frequency offset between the two devices. 
 
-## 03/29/2018
+## 03/28/2018
 
 The more urgent thing to do right now is to be able to incorporate Cory's VHDL code into my code, so I'm going to figure out how to interface his code with mine. I am currently looking at this useful tutorial:
 
@@ -185,3 +185,14 @@ http://www.fpgadeveloper.com/2014/08/using-the-axi-dma-in-vivado.html
 Where there are multiple AXI buses going on and its writing & reading from a FIFO
 
 Current plan is to use Full AXI for burst transfer of data, have AXI-Lite to control whether to reset the whole PL system or write to the FIFO. At the end I'm also going to use AXI-lite to transfer the result and result_ready back to PS
+
+## 03/29/2018
+
+I am currently doing a step-by-step approach to prepare to integrate Cory's FPGA component into the SDR. The steps are as follow
+
+1. Integrate a simple loop back FIFO to and from processing system(PS)
+  * http://www.fpgadeveloper.com/2014/08/using-the-axi-dma-in-vivado.html 
+  * We need to change system_top.v to remove the ps_intr_00 and ps_intr_01 because they are now connected to the FIFO.
+2. Integrate a MAC to the processing system
+3. To be able to clear the MAC from PS
+4. To be able to read from MAC after 16 cycles as decided by PL
