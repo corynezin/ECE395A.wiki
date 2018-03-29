@@ -192,7 +192,7 @@ I am currently doing a step-by-step approach to prepare to integrate Cory's FPGA
 
 1. Integrate a simple loop back FIFO to and from processing system(PS)
   * http://www.fpgadeveloper.com/2014/08/using-the-axi-dma-in-vivado.html 
-  * We need to change system_top.v to remove the ps_intr_00 and ps_intr_01 because they are now connected to the FIFO.
+  * We need to change system_top.v&system_wrapper.v to remove the ps_intr_00 and ps_intr_01 because they are now connected to the FIFO.
 2. Integrate a MAC to the processing system
 3. To be able to clear the MAC from PS
 4. To be able to read from MAC after 16 cycles as decided by PL
