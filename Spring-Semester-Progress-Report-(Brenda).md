@@ -194,6 +194,14 @@ I am currently doing a step-by-step approach to prepare to integrate Cory's FPGA
   * http://www.fpgadeveloper.com/2014/08/using-the-axi-dma-in-vivado.html 
   * We need to change system_top.v&system_wrapper.v to remove the ps_intr_00 and ps_intr_01 because they are now connected to the FIFO.
   * I successfully connected the a FIFO to the ARM Core. It is currently just a loopback FIFO. I use memory mapping to map the data from FIFO to DMA
+  * https://pdfs.semanticscholar.org/127f/1f3ea84e88be898e51f7fc29c5b58d2f432a.pdf 
+  * Creating a custom IP
+  * We simply implemented a 32-bit wide FIFO so that we can split the 32-bits into 16 bits on Cory's unit
+
 2. Integrate a MAC to the processing system
 3. To be able to clear the MAC from PS
 4. To be able to read from MAC after 16 cycles as decided by PL
+
+## 03/30/2018
+
+* generated remaining .mem and .coe files for conv2 and matmul. We need to do a lot of strange reshape operations to match our conv2 outputs. 
