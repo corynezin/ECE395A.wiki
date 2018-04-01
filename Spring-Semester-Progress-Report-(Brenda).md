@@ -219,12 +219,12 @@ I am currently doing a step-by-step approach to prepare to integrate Cory's FPGA
 ## 04/01/2018
 
 I have an epiphany. The S_AXIS FIFO shouldn't connect directly to MAIA, instead it needs to go through an asynchronous FIFO. That way we would avoid issues like discrepancies between MAIA and the CPU because they run on different clocks. The schedule for tomorrow is as follow:
-* Generate asynchronus FIFO
-* Connect output of Asynchronous FIFO to MAIA
-* Connect input of asynchronous FIFO to S_AXIS_WDATA and throw away all the unnecessary changes i made in the previous code
+* Generate asynchronus FIFO (DONE)
+* Connect output of Asynchronous FIFO to MAIA (DONE)
+* Connect input of asynchronous FIFO to S_AXIS_WDATA and throw away all the unnecessary changes i made in the previous code (DONE)
 * Add logic such that once data is available on the DDR, we reset the FIFO and start to deliver stuff inside by setting wr_en to be high
 * Add logic such that once the FIFO is full, we set clear to '1' on MAIA and rd_en to '1' and wr_en to '0', and continue until the FIFO is empty
-* Once the FIFO is empty, set wr_en and rd_en to zero
-* Connect the clock and reset of the async FIFO to the S_AXIS_RST and S_AXIS_CLK
-* Connect the clock of MAIA and async FIFO to an anonymous clock first, this clock also needs to go out of the wrapper and interface with the SDR
+* Once the FIFO is empty, set rd_en to zero
+* Connect the clock and reset of the async FIFO to the S_AXIS_RST and S_AXIS_CLK (DONE)
+* Connect the clock of MAIA and async FIFO to an anonymous clock first, this clock also needs to go out of the wrapper and interface with the SDR (DONE)
 * In the meanwhile, I need to synthesize MAIA this whole time . 
