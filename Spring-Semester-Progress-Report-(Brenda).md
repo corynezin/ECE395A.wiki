@@ -205,5 +205,12 @@ I am currently doing a step-by-step approach to prepare to integrate Cory's FPGA
 4. To be able to read from MAC after 16 cycles as decided by PL
 
 ## 03/30/2018
-
+* I can indeed open 2017 vivado program in 2016, but I need to upgrade IP cores, namely MACs and FIFO
+* For the .mem files, they need to be in absolute path
+* Need to regenerate all the FIFOs
+* When packaging IP, you need to put mem files into xit folder under file groups
+* need to go to project settings -> ip -> repository maanger to add the folder where ip is created. In my case its desktop
+* Created the IP core but the core is not connected to S-axis and stuff like that, so i need to map it somehow
+* change slv_reg_out to maia_out
+* Video that talks about how to design AXI for zedboard: https://www.youtube.com/watch?v=Vs0h0kue7p4
 * generated remaining .mem and .coe files for conv2 and matmul. We need to do a lot of strange reshape operations to match our conv2 outputs. 
