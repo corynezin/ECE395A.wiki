@@ -228,3 +228,9 @@ I have an epiphany. The S_AXIS FIFO shouldn't connect directly to MAIA, instead 
 * Connect the clock and reset of the async FIFO to the S_AXIS_RST and S_AXIS_CLK (DONE)
 * Connect the clock of MAIA and async FIFO to an anonymous clock first, this clock also needs to go out of the wrapper and interface with the SDR (DONE)
 * In the meanwhile, I need to synthesize MAIA this whole time . 
+
+
+## 04/17/2018
+
+* use a simpler version of maia (a multiply accumulator) to debug the S_AXI connector first
+* Use XMD Konsole in vivado to debug the S_AXI connector that connects with the mac
