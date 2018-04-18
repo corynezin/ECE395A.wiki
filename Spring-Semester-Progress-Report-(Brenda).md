@@ -234,3 +234,7 @@ I have an epiphany. The S_AXIS FIFO shouldn't connect directly to MAIA, instead 
 
 * use a simpler version of maia (a multiply accumulator) to debug the S_AXI connector first
 * Use XMD Konsole in vivado to debug the S_AXI connector that connects with the mac
+* Open XMD Konsole in Xilinx SDK , then use
+  * %XMD mwr <address> : read from memory
+  * %XMD mwr <address> <values> <num> : write to memory
+
