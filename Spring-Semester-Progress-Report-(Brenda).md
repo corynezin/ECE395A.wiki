@@ -237,4 +237,5 @@ I have an epiphany. The S_AXIS FIFO shouldn't connect directly to MAIA, instead 
 * Open XMD Konsole in Xilinx SDK , then use
   * %XMD mwr <address> : read from memory
   * %XMD mwr <address> <values> <num> : write to memory
+* Advised to use XSDB instead: https://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_3/SDK_Doc/concepts/sdk_c_xsd_over.htm
 
