@@ -239,3 +239,14 @@ I have an epiphany. The S_AXIS FIFO shouldn't connect directly to MAIA, instead 
   * %XMD mwr <address> <values> <num> : write to memory
 * Advised to use XSDB instead: https://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_3/SDK_Doc/concepts/sdk_c_xsd_over.htm
 https://www.xilinx.com/support/documentation/sw_manuals/xilinx2015_2/ug1043-embedded-system-tools.pdf
+
+## 04/21/2018
+
+My next hardest challenge is to integrate MAIA with the AXI protcol. It is hard because i have no experience on dealing with it. So I decided to break it down to manageable pieces. First i am going to layout what the system is supposed to do
+
+1. t = 0, clr is set to 1, rd_en is set
+2. t = 1, clr is set to 0, data1 is clocked into MAIA  
+3. t = 128, rd_en is unset
+
+I also broke down understanding how AXI works into multiple parts. I will start with the simplest case scenario, and slowly add complexity to it.
+Part 1: Implementing a MAC without asynchronous FIFO, i.e. assume the MAC is at the same clock rate as the rest of the system. The goal of this process is to make sure that  the C interface works properly 
