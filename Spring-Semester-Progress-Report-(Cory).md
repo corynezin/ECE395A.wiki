@@ -63,3 +63,24 @@ The slope bias loader has been implemented and verified for a small test case - 
 ### 03/06/2018
 Created poster showcasing our project.
 ![Second MAIA Poster](https://github.com/corynezin/ECE395A/blob/master/images/page01.jpg)
+
+
+### 03/20/2018
+*Designed and implemented parallel first fully connected layer.
+*Combined all neural network components and successfully ran synthesis and implementation showing an acceptable amount of resource usage.
+*Implemented second and third fully connected layer, added nonlinearities in between stages.
+*Implemented classification layer which gives argument maximum of the output of the last fully connected layer
+
+### 04/10/2018
+*Implemented slope-bias loaders which use no DSP slices for loading 8-bit coefficients as 32 bit values.
+*Implemented slope-bias loaders using DSP slices for loading 16-bit coefficients as 32 bit values.
+*Ran unit test on first convolution stage, fixed several timing bugs.
+*Ran unit test on second convolution stage, fixed bugs where values would continue to accumulate after completion
+*Ran unit test on all fully connected layers and argument maximum layer.  Output confirmed correct for one test case
+
+### 04/17/2018
+*Experimented with different methods of quantization for coefficients, used weights not subject to any overflow.
+*Implemented reset logic for all layers.
+*Performed a system test including all layers with new weights and reset logic.
+*Implemented fixes which allow for reset logic in every layer.
+*Tested fixes and confirmed neural net functionality for two consecutive real samples
