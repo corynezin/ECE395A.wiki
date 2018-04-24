@@ -263,3 +263,9 @@ Part 1: Implementing a MAC without asynchronous FIFO, i.e. assume the MAC is at 
   * bit 8: FIFO is ready to accept inputs
 * reg3: control bits from CPU to maia
   * bit0 : clear the input FIFO
+
+## 04/24/2018
+
+Lessons learned:
+* DO NOT TRUST PINS FROM FIFOS!!!!!!!
+* Run simulations instead of making bitstreams, because CPU only polls, PL is much faster than CPU
