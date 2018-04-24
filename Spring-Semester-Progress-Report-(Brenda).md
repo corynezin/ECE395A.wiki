@@ -260,3 +260,4 @@ Part 1: Implementing a MAC without asynchronous FIFO, i.e. assume the MAC is at 
 * reg2: control bits from maia to CPU 
   * bits 0-6: data count from input asynchronous FIFO
 8 reg3: control bits from CPU to maia
+  * bit0 : clear the input FIFO
