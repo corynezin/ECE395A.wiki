@@ -274,3 +274,4 @@ Lessons learned:
 ## 04/29/2018
 
 * Looking at this website for demo purposes; https://embeddedcentric.com/zedboardoled-v1-0-ip/ 
+* We generated the bitstream for MAIA and is now attempting to get it work with the CPU. Currently maia is never ready, however, when we try to probe the internal pins, maia is set to be answer ready. possible solution: drive with another clock from the cpu?
