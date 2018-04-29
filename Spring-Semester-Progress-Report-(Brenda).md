@@ -269,3 +269,8 @@ Part 1: Implementing a MAC without asynchronous FIFO, i.e. assume the MAC is at 
 Lessons learned:
 * DO NOT TRUST PINS FROM FIFOS!!!!!!!
 * Run simulations instead of making bitstreams, because CPU only polls, PL is much faster than CPU
+* Make sure simulator target language is correct
+
+## 04/29/2018
+
+* Looking at this website for demo purposes; https://embeddedcentric.com/zedboardoled-v1-0-ip/ 
