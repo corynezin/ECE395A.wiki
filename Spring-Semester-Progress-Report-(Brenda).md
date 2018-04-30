@@ -275,3 +275,9 @@ Lessons learned:
 
 * Looking at this website for demo purposes; https://embeddedcentric.com/zedboardoled-v1-0-ip/ 
 * We generated the bitstream for MAIA and is now attempting to get it work with the CPU. Currently maia is never ready, however, when we try to probe the internal pins, maia is set to be answer ready. possible solution: drive with another clock from the cpu?
+
+
+## 04/30/2018
+* Editing Timing constraints because timing failts: https://www.xilinx.com/support/documentation/sw_manuals/xilinx2015_3/ug903-vivado-using-constraints.pdf
+* Lesson1: Use create_generated_clock command if your clock is generated from the network e.g. you take a clock from the CPU and divide the clock by 2, do 
+  * create_generated_clock -name clkdvi2 -source [get_ports s_axi_aclk] -divide_by 2 [get_pins s_axi_aclk_div2]
