@@ -2,14 +2,12 @@ September : Settle on a topic for neural nets and FPGA
 
 October: Choose and verify architecture for modulation classification, finish building basic blocks for a general neural network
 
-November: Implement Neural Network in FPGA; Setup test environment for neural network
+November: Implement First Layer of Neural Network in FPGA; Setup test environment for neural network
 
-December : Continue implementing neural network on FPGA; Finish I/O with SDR and UART on FPGA
+December : Implement First and Second Layer of Neural Network on FPGA, 
 
-January : Continue implementing neural network on FPGA
+January-February : Pruned the Neural network to 10% of original size, Re-implement first and second layer of Neural Network on FPGA
 
-February :  Finish implementing neural network on FPGA, start optimizing neural network on FPGA
+March : Implement Fully Connected layer of Neural Network on FPGA
 
-March : Optimize Neural network on FPGA
-
-April : Set up a demo for final presentation.
+April-May: Debug post-implementation timing issues on FPGA, Set up a demo for final presentation.
