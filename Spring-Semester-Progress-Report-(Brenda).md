@@ -284,3 +284,7 @@ Lessons learned:
 * P.29; The Timing Constraints wizard recommends the creation of a generated clock on the output
 of a sequential cell when it drives the clock pins of other sequential cells either directly or
 through some glue logic
+
+## 05/02/2018
+
+* We got the FPGA working!!!! filming a demo today!
