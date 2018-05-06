@@ -84,3 +84,9 @@ Created poster showcasing our project.
 * Performed a system test including all layers with new weights and reset logic.
 * Implemented fixes which allow for reset logic in every layer.
 * Tested fixes and confirmed neural net functionality for two consecutive real samples
+
+
+### 05/02/2018
+* Performed a post-implementation functional simulation - everything is completely different!  Oh no!!!
+* Debugged differences between behavioral and post-implementation simulations using best practices found online - very difficult and extremely time intensive
+* Eventually obtained same results by fixing timing issues in almost every component, plus reset logic.
